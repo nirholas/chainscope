@@ -1,8 +1,8 @@
 # chainscope
 
-> Open dashboard for onchain trading: perps, trenches, arbitrage and a live overview of every chain
+> Dashboard for onchain trading: perps, trenches, arbitrage and a ranked overview of every chain, with a keyless JSON API
 
-chainscope is an open-source repository by nirholas, part of the three.ws ecosystem.
+chainscope is a proprietary, source-visible repository by nirholas, part of the three.ws ecosystem.
 
 ## Docs
 
@@ -15,6 +15,7 @@ chainscope is an open-source repository by nirholas, part of the three.ws ecosys
 - [Desktop](https://github.com/nirholas/chainscope/blob/HEAD/README.md#desktop)
 - [Deployment](https://github.com/nirholas/chainscope/blob/HEAD/README.md#deployment)
 - [Acknowledgements](https://github.com/nirholas/chainscope/blob/HEAD/README.md#acknowledgements)
+- [FAQ](https://github.com/nirholas/chainscope/blob/HEAD/README.md#faq)
 - [AGENTS.md](https://github.com/nirholas/chainscope/blob/HEAD/AGENTS.md): guidance for coding agents
 - [Full text for LLMs](https://github.com/nirholas/chainscope/blob/HEAD/llms-full.txt): the README inlined
 
@@ -23,6 +24,6 @@ chainscope is an open-source repository by nirholas, part of the three.ws ecosys
 - [Source](https://github.com/nirholas/chainscope)
 - [Issues](https://github.com/nirholas/chainscope/issues)
 - [Discussions](https://github.com/nirholas/chainscope/discussions)
-- [Homepage](https://three.ws)
+- [Live dashboard](https://chainscope-8m2.pages.dev)
 - [three.ws](https://three.ws): the platform this is part of
 - [All repositories by nirholas](https://github.com/nirholas/nirholas#readme)

@@ -2,6 +2,32 @@
   "name": "chainscope",
   "private": true,
   "version": "2.4.0",
+  "description": "Onchain trading dashboard: perps positioning, new launches, cross-venue arbitrage and a ranked overview of every chain, with a keyless JSON API.",
+  "keywords": [
+    "onchain",
+    "trading-dashboard",
+    "perps",
+    "funding-rates",
+    "arbitrage",
+    "dex",
+    "tvl",
+    "defi",
+    "robinhood-chain",
+    "vite",
+    "typescript",
+    "tauri",
+    "pwa",
+    "cloudflare-pages"
+  ],
+  "homepage": "https://chainscope-8m2.pages.dev",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nirholas/chainscope.git"
+  },
+  "bugs": {
+    "url": "https://github.com/nirholas/chainscope/issues"
+  },
+  "author": "nirholas",
   "license": "UNLICENSED",
   "type": "module",
   "scripts": {
@@ -80,7 +106,6 @@
     "topojson-client": "^3.1.0",
     "youtubei.js": "^16.0.1"
   },
-  "description": "Open onchain trading dashboard: perps, trenches, arbitrage and a live overview of every chain.",
   "overrides": {
     "glob@11.1.0": "^14.0.6",
     "re2js@>=2.2.0 <2.8.7": "^2.8.7",

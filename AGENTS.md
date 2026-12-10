@@ -4,7 +4,7 @@ This document serves as a comprehensive guide for all contributors and AI agents
 
 ## Project Description
 
-Chainscope is an open dashboard for onchain trading: a dense command center covering perps positioning, new launches, cross-venue arbitrage, and a live overview of every chain. It runs as a web app, a PWA, and a Tauri desktop app.
+Chainscope is a dashboard for onchain trading: a dense command center covering perps positioning, new launches, cross-venue arbitrage, and a live overview of every chain. It runs as a web app, a PWA, and a Tauri desktop app.
 
 > **Important for agents:** HQ was originally built as a geopolitical intelligence dashboard, but has since been repurposed as a **DeFi crypto dashboard** for Chainscope. The 3D globe UI remains, and some legacy world-events layers (conflict, military, etc.) still exist in the codebase, but the product's mission is now **DeFi, crypto markets, protocol analytics, and blockchain data**. Prioritize DeFi features over legacy geopolitical ones.
 
@@ -13,13 +13,14 @@ Chainscope is an open dashboard for onchain trading: a dense command center cove
 ## Tech Stack
 
 - **Frontend**: Vite 6 + vanilla TypeScript (no React, no framework)
-- **3D Map**: deck.gl 9.2 + MapLibre GL 5.16 (WebGL globe)
+- **3D Map**: deck.gl 9.2 + MapLibre GL 6 (WebGL globe)
 - **Charts**: d3 7.9 (mobile SVG fallback + data visualizations)
 - **AI/ML**: @xenova/transformers (client-side NER, content classification)
 - **Desktop**: Tauri v2 (macOS/Windows native app)
-- **API**: Vercel Serverless Functions (JavaScript, deployed on Vercel)
+- **API**: serverless-style JavaScript handlers in `api/`, bundled into one Cloudflare Pages Function (`npm run build:functions`), or served by the in-process sidecar on Docker / Cloud Run
 - **Caching**: Upstash Redis (edge caching for API routes)
 - **Analytics**: @vercel/analytics
+- **Hosting**: Cloudflare Pages (`https://chainscope-8m2.pages.dev`); Docker / Cloud Run also supported. Runbooks in `docs/deploy-cloudflare.md` and `docs/deploy-cloud-run.md`
 - **Testing**: Playwright (E2E + visual regression), Node test runner (unit)
 - **Package Manager**: npm
 
@@ -43,7 +44,7 @@ Services fetch data and return typed objects. No state management library.
 
 ```
 HQ/
-├── api/                    # Vercel Serverless Functions (52 routes)
+├── api/                    # Edge-style route handlers (about 100 routes)
 │   ├── _cors.js            # CORS helper (shared)
 │   ├── _ip-rate-limit.js   # Rate limiting helper
 │   ├── _upstash-cache.js   # Redis cache helper
@@ -141,7 +142,8 @@ HQ/
 ├── settings.html           # Settings page
 ├── vite.config.ts          # Vite configuration (proxies, PWA)
 ├── tsconfig.json           # TypeScript configuration
-└── vercel.json             # Vercel deployment config
+├── wrangler.toml           # Cloudflare Pages config (project `chainscope`)
+└── vercel.json             # response headers config
 ```
 
 ## Variant System
@@ -227,7 +229,7 @@ npm run desktop:build:tech   # Build desktop app (tech)
 ### Important Notes
 
 - **Never** modify `App.ts` or `DeckGLMap.ts` without understanding the full file — they are 3,900+ and 3,500+ lines respectively
-- API routes in `api/` are **plain JavaScript** (not TypeScript) — they run as Vercel Serverless Functions
+- API routes in `api/` are **plain JavaScript** (not TypeScript) — they are bundled into a single Cloudflare Pages Function by `scripts/build-pages-functions.mjs`
 - All client code in `src/` is **TypeScript**
 - There is **no React, no framework** — components are vanilla TS classes that manipulate the DOM directly
 - The `_` prefix on API files (`_cors.js`, `_upstash-cache.js`, `_ip-rate-limit.js`) means they are helper modules, not routes
@@ -277,7 +279,7 @@ export async function fetchSomeData(): Promise<SomeType[]> {
 }
 ```
 
-#### API Routes (Vercel Serverless)
+#### API Routes
 
 ```javascript
 // api/some-route.js

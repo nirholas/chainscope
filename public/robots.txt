@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://chainscope-8m2.pages.dev/sitemap.xml

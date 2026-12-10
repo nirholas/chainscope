@@ -1,0 +1,14 @@
+# Chainscope
+
+> Dashboard and keyless JSON API for onchain trading: perps positioning, new launches, cross-venue arbitrage and a ranked overview of every chain.
+
+Chainscope reads chain RPCs and public APIs directly and renders them as a dense command center. It runs as a web app, a PWA and a Tauri desktop app. The source is proprietary and visible on GitHub.
+
+## Docs
+
+- [Live dashboard](https://chainscope-8m2.pages.dev/)
+- [Source and README](https://github.com/nirholas/chainscope#readme)
+- [Chains overview](https://github.com/nirholas/chainscope/blob/main/docs/chains-overview.md): how chains are ranked by DEX volume, TVL and turnover
+- [Robinhood Chain panel](https://github.com/nirholas/chainscope/blob/main/docs/robinhood-chain.md): chain 4663 read live from JSON-RPC
+- [Cloudflare Pages deploy runbook](https://github.com/nirholas/chainscope/blob/main/docs/deploy-cloudflare.md)
+- [Health endpoint](https://chainscope-8m2.pages.dev/api/health): service status and upstream lane reachability

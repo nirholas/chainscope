@@ -1,15 +1,20 @@
-# Chainscope
+# Chainscope: onchain trading dashboard for perps, trenches and arbitrage
+
+Chainscope is a TypeScript dashboard, PWA and Tauri desktop app that reads chain RPCs and keyless public APIs directly and shows perps positioning, new launches, cross-venue arbitrage and a ranked overview of every chain on one screen.
 
 <!-- three.ws:badges -->
 [![GitHub stars](https://img.shields.io/github/stars/nirholas/chainscope?style=flat&logo=github)](https://github.com/nirholas/chainscope/stargazers) [![Last commit](https://img.shields.io/github/last-commit/nirholas/chainscope?style=flat)](https://github.com/nirholas/chainscope/commits) [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen?style=flat)](https://github.com/nirholas/chainscope/pulls) [![AI agent friendly](https://img.shields.io/badge/AI%20agents-AGENTS.md%20%2B%20llms.txt-6d5dfc?style=flat)](https://github.com/nirholas/chainscope/blob/HEAD/AGENTS.md)
 <!-- /three.ws:badges -->
 
-
-A dashboard for onchain trading. Perps, trenches, arbitrage and a live overview of every chain, on one screen.
-
 **Live:** <https://chainscope-8m2.pages.dev>
 
-Chainscope reads public data directly, from chain RPCs and keyless public APIs, and renders it as a dense command center: ~140 panels, a 3D globe, and a resilient fetch layer that fails over instead of going blank. It runs as a web app, a PWA, and a Tauri desktop app.
+```bash
+npm install
+npm run dev        # Vite dev server on http://localhost:3000, works with zero configuration
+npm run dev:api    # in a second terminal: local handlers for /api/*, on :46123
+```
+
+It renders a dense command center with 79 panels in the default variant (32 in the `tech` variant), a 3D globe, and a resilient fetch layer that fails over instead of going blank. The source is proprietary, see [License](#license).
 
 > **Status:** actively being refocused. Chainscope is a rebrand and redirection of a general DeFi intelligence dashboard toward onchain trading specifically. Robinhood Chain support is the first chain built out under the new direction; the broader all-chains overview is in progress. See [ROADMAP.md](ROADMAP.md).
 
@@ -107,6 +112,35 @@ Runbook: [docs/deploy-cloudflare.md](docs/deploy-cloudflare.md).
 **Docker / Cloud Run** is also supported: one container serves the static build and the API routes through an in-process sidecar. Runbook: [docs/deploy-cloud-run.md](docs/deploy-cloud-run.md).
 
 `GET /api/health` reports service status and upstream lane reachability on either target.
+
+## FAQ
+
+### What is Chainscope?
+A dashboard for onchain trading. It covers perps (funding rates, open interest, long/short ratios, liquidation flow), trenches (new launches, DEX trending, whale movement), arbitrage (cross-venue divergence, gas, bridge flow) and a ranked overview of every chain.
+
+### Do I need API keys?
+No. The dashboard works with zero configuration and reads public endpoints. Optional keys in `.env` unlock more lanes: `GROQ_API_KEY` for AI summaries, `FINNHUB_API_KEY` for equities and the `UPSTASH_REDIS_REST_*` pair for a shared cache. See `.env.example`.
+
+### Which chains does it cover?
+[A ranked overview of every chain](docs/chains-overview.md) by 24h DEX volume, TVL and turnover, plus per-chain TVL, activity, gas and health. Robinhood Chain (chain 4663) is read directly from its JSON-RPC with a three-endpoint failover. See [docs/robinhood-chain.md](docs/robinhood-chain.md).
+
+### Why do some panels show an error locally?
+Most panels use handlers in `api/`, which Vite cannot run. Start `npm run dev:api` next to `npm run dev`. Without it `/api/*` returns 404 and those panels show their error state.
+
+### Where does the data come from?
+Chain RPCs and keyless public APIs, proxied, cached and normalized by about 100 routes in `api/`. Every route has keyless fallback lanes and an in-memory stale fallback, so a panel shows cached data rather than going blank.
+
+### How is it deployed?
+Cloudflare Pages is the primary target: the Vite build is static and the `api/` handlers run as one Pages Function (`npm run deploy:pages`). Docker and Cloud Run are also supported. See [Deployment](#deployment).
+
+### Can I run it as a desktop app?
+Yes, as a Tauri v2 app: `npm run desktop:dev`. Secrets entered in its Settings window are stored in the OS keychain under the `chainscope` service.
+
+### Is it open source?
+No. The source is public to read, but it is proprietary and no permission to use, copy, modify or distribute it is granted without written consent. See [License](#license).
+
+### Can I use the data from Claude Code?
+The repo ships a Claude Code plugin (`plugins/chainscope`) with an `onchain-market-data` skill that reads the dashboard's JSON API.
 
 ## Acknowledgements
 
