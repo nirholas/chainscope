@@ -83,7 +83,7 @@
     "@types/topojson-specification": "^1.0.5",
     "markdownlint-cli2": "^0.24.2",
     "typescript": "^5.7.2",
-    "vite": "^6.4.5",
+    "vite": "^8.4.2",
     "vite-plugin-pwa": "^1.2.0",
     "wrangler": "^4.172.1",
     "ws": "^8.19.0",
