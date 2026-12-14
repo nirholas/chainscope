@@ -104,7 +104,7 @@
     "onnxruntime-web": "^1.31.1",
     "supercluster": "^9.1.0",
     "topojson-client": "^3.1.0",
-    "youtubei.js": "^16.0.1"
+    "youtubei.js": "^18.3.0"
   },
   "overrides": {
     "glob@11.1.0": "^14.0.6",
