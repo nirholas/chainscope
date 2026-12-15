@@ -78,6 +78,7 @@ import { collectStoryData } from '@/services/story-data';
 import { renderStoryToCanvas } from '@/services/story-renderer';
 import { openStoryModal } from '@/components/StoryModal';
 import { FOCUS_AREAS, RISK_REGIONS, TRACKED_FACILITIES, UNDERSEA_CABLES, ENERGY_FACILITIES } from '@/config/geo';
+import { gpcEnabled } from '@/utils/gpc';
 import { PIPELINES } from '@/config/pipelines';
 import { AI_DATA_CENTERS } from '@/config/ai-datacenters';
 import { GAMMA_IRRADIATORS } from '@/config/irradiators';
@@ -1675,6 +1676,7 @@ export class App {
             <button class="modal-close" id="modalClose">×</button>
           </div>
           <div class="panel-toggle-grid" id="panelToggles"></div>
+          ${gpcEnabled() ? '<div class="gpc-status" style="padding:8px 16px;font-size:11px;color:var(--text-dim)">Opt-out preference signal honored</div>' : ''}
         </div>
       </div>
       <div class="modal-overlay" id="sourcesModal">

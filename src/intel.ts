@@ -8,8 +8,9 @@
  */
 
 import { inject } from '@vercel/analytics';
+import { gpcEnabled } from '@/utils/gpc';
 
-inject();
+if (!gpcEnabled()) inject();
 
 // ── Scoped styles (defined first so they're available at boot) ───────
 const INTEL_STYLES = `
