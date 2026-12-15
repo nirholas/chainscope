@@ -154,6 +154,7 @@ header.innerHTML = `
     <span class="intel-subtitle">Intel</span>
   </div>
   <div class="intel-header-right">
+    ${gpcEnabled() ? '<span class="intel-status gpc-status" title="Global Privacy Control detected: third-party analytics not loaded">Opt-out preference signal honored</span>' : ''}
     <span class="intel-status" id="intel-status">Connecting…</span>
   </div>
 `;

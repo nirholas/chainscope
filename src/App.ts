@@ -1599,6 +1599,7 @@ export class App {
             <span class="status-dot" aria-hidden="true"></span>
             <span>LIVE</span>
           </div>
+          ${gpcEnabled() ? '<span class="status-indicator gpc-status" style="white-space:nowrap" title="Global Privacy Control detected: third-party analytics not loaded">Opt-out preference signal honored</span>' : ''}
           <div class="region-selector">
             <select id="regionSelect" class="region-select" aria-label="Select region">
               <option value="global">Global</option>
